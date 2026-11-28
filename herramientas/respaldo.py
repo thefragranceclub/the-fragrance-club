@@ -29,7 +29,7 @@ for i,v in enumerate(d['ventas'],2):
     filas.append([fe(v['fecha']),v.get('pedido',''),v['producto'],nom.get(v['producto'],'Producto'),v['piezas'],v['tipo'],v['precio'],f'=E{i}*G{i}',v.get('envio',0),v.get('otros',0),f'=H{i}-E{i}*INDEX(Perfumes!$I$2:$I${fin},MATCH(C{i},Perfumes!$A$2:$A${fin},0))-J{i}',v.get('cliente',''),v.get('telefono',''),v.get('pago',''),v.get('vendedor',''),v.get('nota',''),v.get('promo','')])
 tabla(V,['Fecha','Pedido','ID','Perfume','Piezas','Tipo','Precio','Total','Envío cobrado','Otros costos','Ganancia','Cliente','Teléfono','Pago','Vendedor','Nota','Promo'],filas,[12,12,6,46,8,10,10,12,10,10,12,24,14,16,14,40,14],{1:'dd/mm/yyyy',7:M,8:M,9:M,10:M,11:M},entrada=(5,7,9,10))
 if not filas: V['A2']='Todavía no hay ventas.';V['A2'].font=S
-fp=[[p['id'],p['nombre'],p['categoria'],p['menudeo'],p['mayoreo'],f'=SUMIFS(Compras!$D$2:$D$5000,Compras!$B$2:$B$5000,A{i})',f'=SUMIFS(Ventas!$E$2:$E$5000,Ventas!$C$2:$C$5000,A{i})',f'=F{i}-G{i}',f'=IFERROR(SUMPRODUCT((Compras!$B$2:$B$5000=A{i})*Compras!$D$2:$D$5000*Compras!$E$2:$E$5000)/F{i},0)',f'=D{i}-I{i}',f'=E{i}-I{i}',f'=IFERROR(J{i}/I{i},0)',f'=IFERROR(K{i}/I{i},0)'] for i,p in enumerate(PS,2)]
+fp=[[p['id'],p['nombre'],p['categoria'],p['menudeo'],p['mayoreo'],f'=SUMIFS(Compras!$D$2:$D$5000,Compras!$B$2:$B$5000,A{i})',f'=SUMIFS(Ventas!$E$2:$E$5000,Ventas!$C$2:$C$5000,A{i})',f'=F{i}-G{i}-SUMIFS(Salidas!$D$2:$D$5000,Salidas!$B$2:$B$5000,A{i})',f'=IFERROR(SUMPRODUCT((Compras!$B$2:$B$5000=A{i})*Compras!$D$2:$D$5000*Compras!$E$2:$E$5000)/F{i},0)',f'=D{i}-I{i}',f'=E{i}-I{i}',f'=IFERROR(J{i}/I{i},0)',f'=IFERROR(K{i}/I{i},0)'] for i,p in enumerate(PS,2)]
 tabla(Pf,['ID','Perfume','Categoría','Menudeo','Mayoreo','Compradas','Vendidas','Stock','Costo promedio','Ganancia menudeo','Ganancia mayoreo','Rendimiento menudeo','Rendimiento mayoreo'],fp,[6,46,11,11,11,11,10,8,12,12,12,13,13],{4:M,5:M,9:M,10:M,11:M,12:P,13:P},entrada=(4,5))
 m={}
 for v in d['ventas']:
@@ -51,6 +51,8 @@ R['A18']='Ventas por vendedor';R['A18'].font=B
 for i,n in enumerate(V2,19):
     R.cell(i,1,n).font=N;c=R.cell(i,2,f'=SUMIFS(Ventas!H2:H5000,Ventas!O2:O5000,A{i})');c.font=B;c.number_format=M
 R['A16']='Los envíos cobrados van aparte de la ganancia. Los números en azul son datos capturados; el resto se calcula solo.';R['A16'].font=S
+Sx=wb.create_sheet('Salidas')
+tabla(Sx,['Fecha','ID','Perfume','Piezas','Motivo','Costo'],[[fe(x['fecha']),x['producto'],nom[x['producto']],x['piezas'],x.get('motivo',''),x.get('costo',0)] for x in d.get('salidas',[])],[12,6,46,8,20,12],{1:'dd/mm/yyyy',6:M})
 G=wb.create_sheet('Gastos')
 tabla(G,['Fecha','Concepto','Monto','Nota'],[[fe(g['fecha']),g['concepto'],g['monto'],g.get('nota','')] for g in d.get('gastos',[])],[12,20,12,30],{1:'dd/mm/yyyy',3:M},entrada=(3,))
 Rb=wb.create_sheet('Reembolsos')

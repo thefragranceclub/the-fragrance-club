@@ -4,7 +4,7 @@
  "comunidad": "https://chat.whatsapp.com/JG6rmJX6wkm3izOZ8E42wO?s=sh&p=i&mlu=4&ilr=4&iam=2",
  "mayoreoMin": 4,
  "costoEnvio": 100,
- "actualizado": "2026-11-13",
+ "actualizado": "2026-11-28",
  "productos": [
   {
    "id": 1,
@@ -364,7 +364,7 @@
     "dia": 618,
     "noche": 1300
    },
-   "stock": 1
+   "stock": 0
   },
   {
    "id": 11,

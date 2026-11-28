@@ -7,6 +7,7 @@ sold={}
 for v in d['ventas']: sold[v['producto']]=sold.get(v['producto'],0)+v['piezas']
 buy={}
 for c in d['compras']: buy[c['producto']]=buy.get(c['producto'],0)+c['piezas']
+for x in d.get('salidas',[]): sold[x['producto']]=sold.get(x['producto'],0)+x['piezas']
 pub={"marca":old.get("marca",""),"whatsapp":old.get("whatsapp",""),"comunidad":old.get("comunidad",""),"mayoreoMin":old.get("mayoreoMin",4),"costoEnvio":old.get("costoEnvio",100),"actualizado":d['actualizado'],
 "productos":[{"id":p['id'],"nombre":p['nombre'],"categoria":p['categoria'],"menudeo":p['menudeo'],"mayoreo":p['mayoreo'],"img":p.get('img',''),"notas":p.get('notas',''),**({k:p[k] for k in ('piramide','uso') if k in p}),"stock":buy.get(p['id'],0)-sold.get(p['id'],0)} for p in d['productos']]}
 json.dump(pub,open('/home/claude/tienda/data.json','w'),ensure_ascii=False,indent=1)
